@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <title>FireCloud</title>
+
+    <!-- Tiempos Text is commercial.
+         Tinos is used as the Google Fonts fallback. -->
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Tinos:wght@300;600&display=swap"
+    >
+
+    <link rel="stylesheet" href="/getlibrary/css/home">
+
+    <script src="/getlibrary/js/home" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M7 18h10a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.3 8.4 4.5 4.5 0 0 0 7 18Z"/>
+                    <path d="M12.5 5.2c1 1.7.6 3.1-.7 4.2"/>
+                </svg>
+            </div>
+
+            <span>FireCloud</span>
+
+        </div>
+
+        <label class="search-box">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+            >
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-4-4"/>
+            </svg>
+
+            <input
+                type="search"
+                placeholder="Search in FireCloud"
+                aria-label="Search files"
+            >
+
+        </label>
+
+    </header>
+
+    <aside class="sidebar">
+
+        <button
+            type="button"
+            class="new-button"
+            id="openUploadModal"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+            >
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+
+            New
+        </button>
+
+        <nav class="sidebar-nav">
+
+            <a class="nav-item active" id="homeBtn">
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="m3 11 9-8 9 8"/>
+                    <path d="M5 10v10h14V10"/>
+                    <path d="M9 20v-6h6v6"/>
+                </svg>
+
+                <span>Home</span>
+            </a>
+            
+            <a class="nav-item" id="driveBtn">
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M3 7h7l2 2h9v10H3Z"/>
+                    <path d="M3 7V5h7l2 2"/>
+                </svg>
+
+                <span>My Drive</span>
+            </a>
+        </nav>
+
+        <div class="storage">
+
+            <div class="storage-header">
+                <span>Storage</span>
+                <span>32%</span>
+            </div>
+
+            <div class="storage-bar">
+                <div class="storage-used"></div>
+            </div>
+
+            <div class="storage-text">
+                4.8 GB of 15 GB used
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <section id="homePage" class="page active">
+            hi
+        </section>
+
+        <section id="myDrivePage" class="page">
+
+            <div class="drive-container">
+
+                <div class="drive-header">
+
+                    <div>File Name</div>
+                    <div>Size</div>
+
+                </div>
+
+                <ul class="drive-list" id="driveList">
+                    <li class="drive-row">
+
+                        <span class="drive-name">
+                            index.html
+                        </span>
+
+                        <span class="drive-size">
+                            24 KB
+                        </span>
+
+                    </li>
+                </ul>
+
+            </div>
+            
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Upload popup -->
+
+<div
+    class="modal-overlay"
+    id="uploadModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="uploadModalTitle"
+>
+
+    <div class="upload-modal">
+
+        <div class="modal-header">
+
+            <div class="modal-title">
+                <h2 id="uploadModalTitle">Upload a file</h2>
+                <p>Select a file to add to your FireCloud drive.</p>
+            </div>
+
+            <button
+                type="button"
+                class="close-modal"
+                id="closeUploadModal"
+                aria-label="Close upload window"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                >
+                    <path d="M6 6l12 12M18 6 6 18"/>
+                </svg>
+            </button>
+
+        </div>
+
+        <form id="uploadForm">
+
+            <label class="file-drop-area" for="fileInput">
+
+                <div class="upload-icon">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M12 16V4"/>
+                        <path d="m7 9 5-5 5 5"/>
+                        <path d="M5 14v5h14v-5"/>
+                    </svg>
+                </div>
+
+                <strong>Choose a file</strong>
+                <span>Click here to browse your device</span>
+
+            </label>
+
+            <input
+                type="file"
+                id="fileInput"
+                name="file"
+                required
+            >
+
+            <div
+                class="selected-file"
+                id="selectedFile"
+                aria-live="polite"
+            ></div>
+
+            <div class="upload-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    id="cancelUpload"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="upload-button"
+                >
+                    Upload
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
